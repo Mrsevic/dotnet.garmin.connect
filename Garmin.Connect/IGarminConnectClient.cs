@@ -179,6 +179,11 @@ public interface IGarminConnectClient
     Task UpdateWorkout(GarminWorkout workout, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// [Experimental] Create new workout
+    /// </summary>
+    Task CreateWorkout(GarminWorkout workout, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Fetch specific workout by id
     /// </summary>
     Task<GarminWorkout> GetWorkout(long workoutId, CancellationToken cancellationToken = default);

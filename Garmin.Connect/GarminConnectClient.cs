@@ -10,7 +10,7 @@ namespace Garmin.Connect;
 
 public partial class GarminConnectClient : IGarminConnectClient
 {
-    private readonly GarminConnectContext _context;
+    protected internal readonly GarminConnectContext _context;
 
     private const string UserProfileUrl = "/userprofile-service/socialProfile";
     private const string UserSettingsUrl = "/userprofile-service/userprofile/user-settings";

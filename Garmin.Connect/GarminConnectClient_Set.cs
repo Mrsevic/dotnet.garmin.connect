@@ -48,6 +48,15 @@ public partial class GarminConnectClient
         return _context.MakeHttpPost(workoutUrl, GarminUpdateWorkout.From(workout), headers, cancellationToken);
     }
 
+    public Task CreateWorkout(GarminWorkout workout, CancellationToken cancellationToken = default)
+    {
+        var workoutUrl = $"{WorkoutUrl}{workout.WorkoutId}";
+
+        var headers = new Dictionary<string, string> { { "X-Http-Method-Override", "PUT" } };
+
+        return _context.MakeHttpPost(workoutUrl, GarminUpdateWorkout.From(workout), headers, cancellationToken);
+    }
+
     public Task ScheduleWorkout(long workoutId, DateOnly date, CancellationToken cancellationToken = default)
     {
         var workoutUrl = $"{WorkoutScheduleUrl}{workoutId}";
